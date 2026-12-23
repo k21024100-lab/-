@@ -12,8 +12,8 @@ android.permissions = READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,READ_MEDIA_IM
 android.api = 33
 android.minapi = 24
 android.archs = arm64-v8a, armeabi-v7a
+android.build_tools_version = 35.0.0
+icon.filename = %(source.dir)s/Screenshot_٢٠٢٦١٢١٨-٠٣١٦٢٣.jpg
 
 [buildozer]
 log_level = 2
-android.build_tools_version = 35.0.0
-icon.filename = %(source.dir)s/Screenshot_٢٠٢٦١٢١٨-٠٣١٦٢٣.jpg
