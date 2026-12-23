@@ -28,8 +28,9 @@ jobs:
           ln -sfn $ANDROID_HOME $HOME/.buildozer/android/platform/android-sdk
       - name: Build APK
         run: |
-          set -o pipefail
-          buildozer android debug 2>&1 | tail -n 150
+          buildozer android debug > /tmp/log.txt 2>&1; s=$?
+          awk '/STDOUT:/{f=1;next} /ENVIRONMENT:/{f=0} f' /tmp/log.txt | tail -n 120
+          exit $s
       - uses: actions/upload-artifact@v4
         with:
           name: KAM-Vault-APK
