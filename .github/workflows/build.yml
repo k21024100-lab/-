@@ -21,10 +21,13 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;34.0.0" "platform-tools"
           sudo cp -r $ANDROID_HOME/build-tools/34.0.0 $ANDROID_HOME/build-tools/38.0.0rc2
           sudo cp -r $ANDROID_HOME/build-tools/34.0.0 $ANDROID_HOME/build-tools/38.0.0-rc2
+          sudo mkdir -p $ANDROID_HOME/tools/bin
+          sudo ln -sf $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
+          sudo chmod -R a+w $ANDROID_HOME
+          mkdir -p $HOME/.buildozer/android/platform
+          ln -sfn $ANDROID_HOME $HOME/.buildozer/android/platform/android-sdk
       - name: Build APK
-        run: |
-          export APP_ANDROID_SDK_PATH=$ANDROID_HOME
-          buildozer android debug
+        run: buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: KAM-Vault-APK
