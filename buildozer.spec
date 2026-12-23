@@ -15,3 +15,5 @@ android.archs = arm64-v8a, armeabi-v7a
 
 [buildozer]
 log_level = 2
+android.build_tools_version = 35.0.0
+icon.filename = %(source.dir)s/Screenshot_٢٠٢٦١٢١٨-٠٣١٦٢٣.jpg
