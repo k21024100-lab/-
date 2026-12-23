@@ -15,8 +15,16 @@ jobs:
           sudo apt install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
       - name: Install Buildozer
         run: pip install --upgrade buildozer "cython==0.29.36"
+      - name: Prepare Android SDK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;34.0.0" "platform-tools"
+          sudo cp -r $ANDROID_HOME/build-tools/34.0.0 $ANDROID_HOME/build-tools/38.0.0rc2
+          sudo cp -r $ANDROID_HOME/build-tools/34.0.0 $ANDROID_HOME/build-tools/38.0.0-rc2
       - name: Build APK
-        run: buildozer android debug
+        run: |
+          export APP_ANDROID_SDK_PATH=$ANDROID_HOME
+          buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: KAM-Vault-APK
